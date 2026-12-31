@@ -69,3 +69,14 @@ test("/usage toggle hides and shows; /usage prints plain text", async () => {
 	assert.doesNotMatch(h.notes.at(-1)!, /\x1b/);
 	await h.fire("session_shutdown", {});
 });
+
+test("terminal host: widget draws at the width it is given", async () => {
+	const h = fakeHost({ omp: true });
+	h.ctx.mode = "tui";
+	await h.fire("session_start", { reason: "startup" });
+	const widget = h.widgets.at(-1)![1]();
+	const row = (width: number) => widget.render(width)[0].replace(/\x1b\[[0-9;]*m/g, "");
+	assert.match(row(80), /ChatGPT  5h \S{10}  66% . \dh\d\dm$/);
+	assert.match(row(28), /ChatGPT  5h \S{4,9}  66% .$/);
+	await h.fire("session_shutdown", {});
+});

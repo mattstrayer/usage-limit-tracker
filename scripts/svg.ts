@@ -2,26 +2,26 @@
  * Render demo lines to docs/demo.svg (exact colors, no terminal needed).
  * Usage: node --experimental-strip-types scripts/svg.ts > docs/demo.svg
  */
-import { renderLine } from "../src/render.ts";
+import { renderLines } from "../src/render.ts";
 import { MUTED } from "../src/smart-color.ts";
 
 const now = 1_700_000_000;
 const H = 3600;
-const lines = [
-	renderLine("Claude", [
+const lines = renderLines([
+	{ name: "Claude", windows: [
 		{ label: "5h", used: 0.14, resetsAt: now + 4.33 * H, windowSecs: 5 * H },
 		{ label: "7d", used: 0.04, resetsAt: now + 89 * H, windowSecs: 168 * H },
 		{ label: "7d·opus", used: 0.06, resetsAt: now + 89 * H, windowSecs: 168 * H },
-	], { now, palette: MUTED }),
-	renderLine("ChatGPT Pro", [
+	] },
+	{ name: "ChatGPT Pro", windows: [
 		{ label: "5h", used: 0.72, resetsAt: now + 0.68 * H, windowSecs: 5 * H },
 		{ label: "7d", used: 0.41, resetsAt: now + 67 * H, windowSecs: 168 * H },
-	], { now, palette: MUTED }),
-	renderLine("Claude", [
+	] },
+	{ name: "Claude", windows: [
 		{ label: "5h", used: 0.98, resetsAt: now + 0.5 * H, windowSecs: 5 * H },
 		{ label: "7d", used: 0.61, resetsAt: now + 55 * H, windowSecs: 168 * H },
-	], { now, palette: MUTED }),
-];
+	] },
+], { now, palette: MUTED });
 
 // ANSI → SVG tspans. Handles: 0 reset, 1 bold, 2 dim, 38;2;r;g;b fg.
 const FG = "#d4d4d4", BG = "#1e1e1e", DIMC = "#5a5a5a";

@@ -10,6 +10,7 @@ One line per subscription, below the editor. Colors reflect **risk**, not raw pe
 - Color = risk of hitting the limit before reset. It combines how full the bucket is, your projected finish at the current rate, and how far ahead of linear pace you are. Early-window bursts are damped.
 - `●` chill / on track, `▲` warning / hot.
 - Palette is muted by default (`sage → amber → dusty red`). `vivid` and `pastel` are available.
+- Each subscription stays on one line, with bars in matching columns. In a narrow terminal the bars shrink, then the countdowns go, then the bars; percentages stay longest.
 
 ## Install
 
